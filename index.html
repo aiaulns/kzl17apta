@@ -1,0 +1,41 @@
+<!doctype html><html lang="kk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Науқас тарихын толтыр</title>
+<meta name="claude:search" content="Қазақ тіліндегі интерактивті медициналық тренажёр. Ойыншы белгілерді субъективті және объективті деп бөледі, анамнез сұрақтарын және тексеру әдістерін таңдайды, дұрыс жауаптар науқас тарихына жазылады.">
+<style>
+:root{box-sizing:border-box;color-scheme:light;--bg:#e6eeee;--paper:#fff;--ink:#12303a;--acc:#0e6b70;--ok:#1d7a46;--no:#b3362f;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1d21;--paper:#182b31;--ink:#e4efef;--acc:#6cc7c4;--ok:#6fd39a;--no:#ff918a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1d21;--paper:#182b31;--ink:#e4efef;--acc:#6cc7c4;--ok:#6fd39a;--no:#ff918a}
+*{box-sizing:inherit}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+main{max-width:560px;margin:auto;padding:20px}h1{font-size:26px;line-height:1.2;color:var(--acc)}
+.box{background:var(--paper);border-radius:12px;padding:18px;margin:14px 0}
+#q{font-size:21px;font-weight:600;min-height:64px}
+button{display:block;width:100%;margin:8px 0;padding:13px;font:inherit;background:transparent;color:var(--ink);border:2px solid var(--acc);border-radius:8px;cursor:pointer}
+button.ok{border-color:var(--ok);color:var(--ok);font-weight:700}button.no{border-color:var(--no);color:var(--no)}
+progress{width:100%;accent-color:var(--acc)}
+#card{border-left:6px solid var(--acc)}#card h2{font-size:19px;margin:0 0 8px}#card h3{font-size:15px;color:var(--acc);margin:10px 0 0}#card ul{margin:4px 0;padding-left:20px}
+</style></head><body><main>
+<h1>Науқас тарихын толтыр</h1>
+<p>Сіз дәрігерсіз. Әр дұрыс жауап науқастың тарихына жазылады.</p>
+<progress id="p" max="12" value="0" aria-label="Барысы"></progress>
+<section class="box" aria-live="polite"><div id="q"></div><div id="a"></div><p id="f"></p></section>
+<section class="box" id="card"><h2>Науқас тарихы</h2><div id="h"></div></section>
+</main><script>
+const S=['Субъективті белгі','Объективті белгі'],M=['Anamnesis morbi','Anamnesis vitae'],E=['Қарау','Сипап тексеру','Қағып тексеру','Тыңдау'];
+const D=[['«Басым ауырады»',S,0],['Дене қызуы 38,5 °C',S,1],['«Жүрегім айниды»',S,0],['Терінің бозаруы',S,1],
+['Ауру қашан басталды?',M,0],['Бұрын қандай операция жасалды?',M,1],['Алғашқы белгі қандай болды?',M,0],['Дәрілерге аллергия бар ма?',M,1],
+['Терінің түсін көзбен бағалау',E,0],['Іштің ауырған жерін қолмен басып көру',E,1],['Кеудені саусақпен соғып, дыбысын бағалау',E,2],['Өкпені фонендоскоппен есту',E,3]];
+let i,score,miss;const $=x=>document.getElementById(x);
+function start(){i=0;score=0;$('h').innerHTML='';show()}
+function btn(t,fn){const b=document.createElement('button');b.textContent=t;b.onclick=()=>fn(b);$('a').append(b);return b}
+function show(){$('p').value=i;$('a').innerHTML='';$('f').textContent='';miss=false;
+if(i==D.length){$('q').textContent='Тарих толтырылды! Бірінші реттен дұрыс: '+score+' / '+D.length;btn('Қайта бастау',start);return}
+const [q,o,c]=D[i];$('q').textContent=q;
+o.forEach((t,k)=>btn(t,b=>{if(k!=c){miss=true;b.className='no';b.disabled=true;$('f').textContent='Қате. Тағы бір рет ойланыңыз.';return}
+if(!miss)score++;b.className='ok';$('a').querySelectorAll('button').forEach(x=>x.disabled=true);$('f').textContent='Дұрыс!';write(t,q);
+btn('Келесі',()=>{i++;show()}).focus()}))}
+function write(group,text){let u=[...$('h').children].find(e=>e.dataset.g==group);
+if(!u){u=document.createElement('div');u.dataset.g=group;u.innerHTML='<h3></h3><ul></ul>';u.firstChild.textContent=group;$('h').append(u)}
+const li=document.createElement('li');li.textContent=text;u.lastChild.append(li)}
+start();
+</script></body></html>
